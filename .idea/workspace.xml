@@ -4,10 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ee99d823-ea80-474d-a7c1-4b442d56443b" name="更改" comment="feat: 新增重命名会话-repository、service、router以及异常处理">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/agent-service/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/agent-service/app/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/agent-service/app/modules/chat_threads/exceptions.py" beforeDir="false" afterPath="$PROJECT_DIR$/agent-service/app/modules/chat_threads/exceptions.py" afterDir="false" />
+    <list default="true" id="ee99d823-ea80-474d-a7c1-4b442d56443b" name="更改" comment="feat: 新增统一异常处理">
+      <change beforePath="$PROJECT_DIR$/agent-service/app/modules/product/repository.py" beforeDir="false" afterPath="$PROJECT_DIR$/agent-service/app/modules/product/repository.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/agent-service/app/modules/product/router.py" beforeDir="false" afterPath="$PROJECT_DIR$/agent-service/app/modules/product/router.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/agent-service/app/modules/product/service.py" beforeDir="false" afterPath="$PROJECT_DIR$/agent-service/app/modules/product/service.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -127,7 +127,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796039147345</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="feat: 新增统一异常处理">
+      <option name="closed" value="true" />
+      <created>1796040921260</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1796040921260</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -150,6 +158,7 @@
     </ignored-roots>
     <MESSAGE value="feat: 查询会话列表-功能实现" />
     <MESSAGE value="feat: 新增重命名会话-repository、service、router以及异常处理" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: 新增重命名会话-repository、service、router以及异常处理" />
+    <MESSAGE value="feat: 新增统一异常处理" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: 新增统一异常处理" />
   </component>
 </project>

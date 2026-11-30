@@ -17,11 +17,12 @@ def get_product_service(session: AsyncSession = Depends(get_session)):
 
 @router.get("", response_model=list[ProductResponse])
 async def list_products(
-        category: str | None = None,
-        service: ProductService = Depends(get_product_service)
+    category: str | None = None,
+    service: ProductService = Depends(get_product_service)
 ) -> list[ProductResponse]:
     # 2.执行查询
     return await service.list_products(category)
+
 
 @router.get("/candidates", response_model=list[ProductResponse])
 #  Query 是 FastAPI 提供的一个函数，用于声明查询参数及其校验规则。
@@ -29,10 +30,10 @@ async def list_products(
 #  1. 明确指定 categories 是 URL 查询参数（Query Parameter）。
 #  2. 限制 categories 列表至少包含一个元素。
 async def list_candidates(
-        categories: list[str] = Query(min_length=1),
-        premium_min: Decimal | None = None,
-        limit_per_category: int = 5,
-        service: ProductService = Depends(get_product_service)
+    categories: list[str] = Query(min_length=1),
+    premium_min: Decimal | None = None,
+    limit_per_category: int = 5,
+    service: ProductService = Depends(get_product_service)
 ) -> list[ProductResponse]:
     return await service.list_candidates(
         categories=categories,
