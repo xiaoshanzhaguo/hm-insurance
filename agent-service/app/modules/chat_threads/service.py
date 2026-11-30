@@ -1,0 +1,22 @@
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from .models import ChatThread
+from .repository import ChatThreadRepository
+
+
+class ChatThreadService:
+
+    def __init__(self, session: AsyncSession):
+        self.session = session
+        # 因为service要调用repository，所以要把它创建出来
+        self.repository = ChatThreadRepository(session)
+
+    async def add(self, user_id: int, title: str) -> ChatThread:
+        # 用上下文管理，开启事务，运行完成，自动commit，出现异常，自动rollback
+        async with self.session.begin():
+            # 创建对象，对象 映射 到数据库 一条数据
+            chat_thread = ChatThread(user_id=user_id, title=title)
+            # 新增对象，就是插入一条数据
+            await self.repository.add(chat_thread)
+            # Service 层在完成新增业务及事务提交后，返回新创建的 ORM 对象，方便 Router 层获取新增数据的 ID、标题等信息，并通过响应模型返回给客户端。
+            return chat_thread

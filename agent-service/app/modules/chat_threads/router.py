@@ -1,0 +1,28 @@
+from typing import Annotated
+
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.infra.database import get_session
+from .schemas import *
+from .service import ChatThreadService
+from fastapi import APIRouter, Depends, Header
+
+router = APIRouter(prefix="/api/v1/chat-threads", tags=["会话管理接口"])
+
+def get_service(session: AsyncSession = Depends(get_session)):
+    return ChatThreadService(session)
+
+# response_model 响应类型
+@router.post("", response_model=ChatThreadResponse)
+async def create_chat_thread(
+        request: ChatThreadCreate,
+        # 用 Annotated 装饰解释它，int是类型，后面的是来源
+        user_id: Annotated[int | None, Header(alias="x-user-id")],
+        # user_id2: int = Header(alias="x-user-id2"),
+        service: ChatThreadService = Depends(get_service),
+) -> ChatThreadResponse:
+    # 1.获取service
+    # service = ChatThreadService(session)
+    # 2.创建对话
+    return await service.add(user_id, request.title)
+    # 3.返回结果
