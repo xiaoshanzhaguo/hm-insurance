@@ -1,10 +1,12 @@
 from contextlib import asynccontextmanager
 
 import uvicorn
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
 
 from app.core.config import settings
 from app.core.logging import configure_logging, get_logger
+from app.modules.chat_threads.exceptions import ChatThreadNotFound
 
 # 日志配置
 configure_logging(settings.logging.level)
@@ -51,6 +53,12 @@ async def health_check() -> dict[str, str]:
     logger.info("健康检测接口正常调用。")
     return {"status": "ok"}
 
+# 统一处理异常信息
+@app.exception_handler(ChatThreadNotFound)
+async def exception_handler(request: Request, exc: Exception):
+    logger.error(f"处理异常, 请求路径: {request.url}, 异常信息: {exc}")
+    # JSONResponse 代表 JSON 格式的响应
+    return JSONResponse({"code": "400", "message": "会话不存在或者不属于当前用户"})
 
 if __name__ == "__main__":
     uvicorn.run(

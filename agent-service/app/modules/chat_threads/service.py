@@ -1,5 +1,6 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from .exceptions import ChatThreadNotFound
 from .models import ChatThread
 from .repository import ChatThreadRepository
 
@@ -23,3 +24,18 @@ class ChatThreadService:
 
     async def list_by_user(self, user_id: int):
         return await self.repository.list_by_user_id(user_id)
+
+    async def rename(self, user_id: int, id: str, title: str):
+        async with self.session.begin():
+            # 1.查询会话，校验会话是否属于当前用户
+            chat_thread = await self.repository.required_owner(user_id, id)
+
+            if not chat_thread:
+                raise ChatThreadNotFound()
+            # 2.修改标题
+            chat_thread.title = title
+            # 3.刷新数据
+            await self.session.flush()  # 将数据写回数据库
+            await self.session.refresh(chat_thread)  # 重新查询一次
+            # 4.查询
+            return chat_thread

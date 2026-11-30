@@ -28,3 +28,12 @@ class ChatThreadRepository:
 
         # 返回列表
         return threads.all()
+
+    async def required_owner(self, user_id: int, id: str) -> ChatThread:
+        """校验指定会话是否属于指定用户"""
+
+        return await self.session.scalar(
+            # SELECT * FROM chat_threads WHERE user_id = 1 AND id = 'ac1661ee-83f6-4ae4-a7dd-8a50dd001e2c'
+            select(ChatThread)
+            .where(ChatThread.id == id, ChatThread.user_id == user_id)
+        )

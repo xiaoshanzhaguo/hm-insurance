@@ -4,19 +4,28 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ee99d823-ea80-474d-a7c1-4b442d56443b" name="更改" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/agent-service.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/agent-service/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="ee99d823-ea80-474d-a7c1-4b442d56443b" name="更改" comment="feat: 查询会话列表-功能实现">
+      <change afterPath="$PROJECT_DIR$/agent-service/app/modules/chat_threads/exceptions.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/agent-service/notebooks/day04/02.测试service.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/agent-service/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/agent-service/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/agent-service/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/agent-service/app/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/agent-service/app/modules/chat_threads/repository.py" beforeDir="false" afterPath="$PROJECT_DIR$/agent-service/app/modules/chat_threads/repository.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/agent-service/app/modules/chat_threads/router.py" beforeDir="false" afterPath="$PROJECT_DIR$/agent-service/app/modules/chat_threads/router.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/agent-service/app/modules/chat_threads/schemas.py" beforeDir="false" afterPath="$PROJECT_DIR$/agent-service/app/modules/chat_threads/schemas.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/agent-service/app/modules/chat_threads/service.py" beforeDir="false" afterPath="$PROJECT_DIR$/agent-service/app/modules/chat_threads/service.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Jupyter Notebook" />
+        <option value="Python Script" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -107,6 +116,15 @@
       <option name="presentableId" value="Default" />
       <updated>1796027131656</updated>
     </task>
+    <task id="LOCAL-00001" summary="feat: 查询会话列表-功能实现">
+      <option name="closed" value="true" />
+      <created>1796030107802</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1796030107802</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -127,5 +145,7 @@
     <ignored-roots>
       <path value="$PROJECT_DIR$/agent-service" />
     </ignored-roots>
+    <MESSAGE value="feat: 查询会话列表-功能实现" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: 查询会话列表-功能实现" />
   </component>
 </project>

@@ -23,7 +23,7 @@ class ChatThreadCreate(BaseSchema):
         return value.strip()
 
 class ChatThreadResponse(BaseSchema):
-    """会话请求"""
+    """会话响应"""
 
     id: UUID
     title: str
