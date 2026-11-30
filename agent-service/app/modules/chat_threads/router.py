@@ -21,8 +21,20 @@ async def create_chat_thread(
         # user_id2: int = Header(alias="x-user-id2"),
         service: ChatThreadService = Depends(get_service),
 ) -> ChatThreadResponse:
+    """创建会话"""
+
     # 1.获取service
     # service = ChatThreadService(session)
     # 2.创建对话
     return await service.add(user_id, request.title)
     # 3.返回结果
+
+@router.get("", response_model=list[ChatThreadResponse])
+async def list_by_user(
+        user_id: Annotated[int | None, Header(alias="x-user-id")],
+        service: ChatThreadService = Depends(get_service),
+):
+    """查询会话列表"""
+
+    return await service.list_by_user(user_id)
+

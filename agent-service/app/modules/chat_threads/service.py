@@ -20,3 +20,6 @@ class ChatThreadService:
             await self.repository.add(chat_thread)
             # Service 层在完成新增业务及事务提交后，返回新创建的 ORM 对象，方便 Router 层获取新增数据的 ID、标题等信息，并通过响应模型返回给客户端。
             return chat_thread
+
+    async def list_by_user(self, user_id: int):
+        return await self.repository.list_by_user_id(user_id)

@@ -1,3 +1,4 @@
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.modules.chat_threads.models import ChatThread
@@ -15,3 +16,15 @@ class ChatThreadRepository:
         self.session.add(chat_thread)
         # 小细节：
         # await 不要求函数必须有返回结果。即使你的 add() 方法没有写 return，也可以使用 await 等待它执行完成，此时返回值就是 None。
+
+    async def list_by_user_id(self, user_id: int):
+        # 根据user_id查询会话
+        threads = await self.session.scalars(
+            # SELECT * FROM chat_threads WHERE user_id = 1
+            select(ChatThread)
+            .where(ChatThread.user_id == user_id)
+            .order_by(ChatThread.updated_at.desc(), ChatThread.created_at.desc())
+        )
+
+        # 返回列表
+        return threads.all()
