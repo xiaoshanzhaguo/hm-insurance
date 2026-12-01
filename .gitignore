@@ -221,3 +221,25 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# 环境变量
+.env
+.env.*
+!.env.example
+
+# PyCharm
+.idea/
+*.iml
+
+# Jupyter Notebook 缓存
+.ipynb_checkpoints/
+
+# 前端依赖及构建产物
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Python 虚拟环境
+.venv/
+__pycache__/
