@@ -64,8 +64,8 @@ class ChatThreadService:
             else:
                 continue
 
-            if message.content:
-                messages.append(ChatMessageResponse(role=role, content=message.content))
+            if message.text:
+                messages.append(ChatMessageResponse(role=role, content=message.text))
 
         return ChatHistoryResponse(
             thread_id=thread_id,
