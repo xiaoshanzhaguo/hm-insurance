@@ -5,12 +5,16 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.infra.database import get_session
 from .schemas import *
 from .service import ChatThreadService
-from fastapi import APIRouter, Depends, Header
+from fastapi import APIRouter, Depends, Header, Request
 
 router = APIRouter(prefix="/api/v1/chat-threads", tags=["会话管理接口"])
 
-def get_service(session: AsyncSession = Depends(get_session)):
-    return ChatThreadService(session)
+def get_service(
+    request: Request,
+    session: AsyncSession = Depends(get_session)
+):
+    agent = request.app.state.agent
+    return ChatThreadService(session, agent)
 
 # response_model 响应类型
 @router.post("", response_model=ChatThreadResponse)

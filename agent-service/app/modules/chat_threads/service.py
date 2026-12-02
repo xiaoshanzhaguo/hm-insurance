@@ -1,3 +1,4 @@
+from langgraph.graph.state import CompiledStateGraph
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from .exceptions import ChatThreadNotFound
@@ -7,10 +8,11 @@ from .repository import ChatThreadRepository
 
 class ChatThreadService:
 
-    def __init__(self, session: AsyncSession):
+    def __init__(self, session: AsyncSession, agent: CompiledStateGraph):
         self.session = session
         # 因为service要调用repository，所以要把它创建出来
         self.repository = ChatThreadRepository(session)
+        self.agent = agent
 
     async def add(self, user_id: int, title: str) -> ChatThread:
         # 用上下文管理，开启事务，运行完成，自动commit，出现异常，自动rollback
@@ -39,3 +41,6 @@ class ChatThreadService:
             await self.session.refresh(chat_thread)  # 重新查询一次
             # 4.查询
             return chat_thread
+
+    async def get_chat_history(self):
+        await self.agent.aget_state()
