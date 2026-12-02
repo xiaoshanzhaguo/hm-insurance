@@ -52,3 +52,13 @@ async def rename(
     """重命名会话"""
 
     return await service.rename(user_id, thread_id, request.title)
+
+@router.get("/{thread_id}/messages", response_model=ChatHistoryResponse)
+async def get_chat_history(
+    thread_id: str,
+    user_id: Annotated[int | None, Header(alias="x-user-id")],
+    service: ChatThreadService = Depends(get_service),
+) -> ChatHistoryResponse:
+    """查询当前用户的指定会话"""
+
+    return await service.get_chat_history(user_id, thread_id)

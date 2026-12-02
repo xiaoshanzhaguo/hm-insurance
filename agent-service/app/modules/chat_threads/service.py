@@ -1,9 +1,10 @@
+from langchain_core.messages import HumanMessage, AIMessage
 from langgraph.graph.state import CompiledStateGraph
 from sqlalchemy.ext.asyncio import AsyncSession
-
 from .exceptions import ChatThreadNotFound
 from .models import ChatThread
 from .repository import ChatThreadRepository
+from .schemas import ChatMessageResponse, ChatHistoryResponse
 
 
 class ChatThreadService:
@@ -42,5 +43,31 @@ class ChatThreadService:
             # 4.查询
             return chat_thread
 
-    async def get_chat_history(self):
-        await self.agent.aget_state()
+    async def get_chat_history(self, user_id: int, thread_id: str):
+        # 1.校验当前会话是否属于当前用户
+        chat_thread = await self.repository.required_owner(user_id, thread_id)
+        if not chat_thread:
+            raise ChatThreadNotFound()
+
+        # 2.查询会话历史
+        config = {"configurable": {"thread_id": thread_id}}
+        state_snapshot = await self.agent.aget_state(config)
+
+        # 3.封装历史消息
+        messages = []
+        for message in state_snapshot.values.get("messages", []):
+            # 判断类型，决定role
+            if isinstance(message, HumanMessage):
+                role = "user"
+            elif isinstance(message, AIMessage):
+                role = "assistant"
+            else:
+                continue
+
+            if message.content:
+                messages.append(ChatMessageResponse(role=role, content=message.content))
+
+        return ChatHistoryResponse(
+            thread_id=thread_id,
+            messages=messages
+        )
