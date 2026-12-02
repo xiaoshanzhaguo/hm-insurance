@@ -1,3 +1,4 @@
+import sys
 from contextlib import asynccontextmanager
 
 import uvicorn
@@ -20,16 +21,20 @@ logger = get_logger(__name__)
 async def lifespan(app: FastAPI):
     # 导入数据库管理函数
     from app.infra.database import check_database, close_database
+    from app.infra.checkpointer import init_checkpointer, close_checkpointer
     logger.info("项目启动中，正在初始化...")
     try:
         # 1.检查数据库连接
         await check_database()
+        await init_checkpointer()
 
         # 初始化完成后，将控制权交给 FastAPI，让应用开始提供服务；等应用准备关闭时，再从 yield 后面继续执行。
         yield
     finally:
+        logger.info("应用关闭中...")
         # 2.关闭数据库连接池
         await close_database()
+        await close_checkpointer()
 
 
 # 初始化FastAPI
@@ -72,5 +77,10 @@ if __name__ == "__main__":
         "app.main:app",
         host=settings.app.host,
         port=settings.app.port,
-        reload=False
+        reload=False,
+        loop= "asyncio:SelectorEventLoop" if sys.platform == "win32" else "auto",
     )
+    # Windows 下 Psycopg 的异步连接不能运行在 ProactorEventLoop 上，必须使用 SelectorEventLoop。而当前版本的 Uvicorn 会在 Windows 下显式创建 ProactorEventLoop，从而绕过全局事件循环策略。
+    # 所以，我们需要在启动 Uvicorn 时，判断当前系统是否是Windows：
+    # - 如果是Windows，直接通过导入字符串 asyncio:SelectorEventLoop 指定事件循环类；
+    # - Linux 环境继续使用 Uvicorn 的默认配置即可。
