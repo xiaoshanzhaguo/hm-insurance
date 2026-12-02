@@ -75,8 +75,13 @@ class ChatThreadService:
     async def delete(self, user_id: int, thread_id: str):
         # 修改数据库操作，别忘记开启事务
         async with self.session.begin():
+            # 1.查询会话，校验会话是否属于当前用户
             chat_thread = await self.repository.required_owner(user_id, thread_id)
             if not chat_thread:
                 raise ChatThreadNotFound()
 
+            # 2.删除会话的历史消息(State的所有的快照)
+            await self.agent.checkpointer.adelete_thread(thread_id)
+
+            # 3.删除会话
             await self.repository.delete(chat_thread)
