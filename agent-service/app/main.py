@@ -30,8 +30,8 @@ async def lifespan(app: FastAPI):
         await check_database()
         # 2.初始化Checkpointer
         checkpointer = await init_checkpointer()
-        # 3.初始化Agent
-        agent = await init_insurance_agent(checkpointer)
+        # 3.初始化Agent，并将其保存在FastAPI的全局State中，一切进入FastAPI的请求都共享这个State
+        app.state.agent = await init_insurance_agent(checkpointer)
 
         # 初始化完成后，将控制权交给 FastAPI，让应用开始提供服务；等应用准备关闭时，再从 yield 后面继续执行。
         yield
@@ -57,6 +57,9 @@ app.include_router(product_router)
 
 from app.modules.chat_threads.router import router as chat_thread_router
 app.include_router(chat_thread_router)
+
+from app.modules.chat.router import router as chat_router
+app.include_router(chat_router)
 
 
 # 测试接口，健康检查
