@@ -37,3 +37,6 @@ class ChatThreadRepository:
             select(ChatThread)
             .where(ChatThread.id == id, ChatThread.user_id == user_id)
         )
+
+    async def delete(self, chat_thread: ChatThread) -> None:
+        await self.session.delete(chat_thread)

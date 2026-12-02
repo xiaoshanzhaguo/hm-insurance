@@ -71,3 +71,12 @@ class ChatThreadService:
             thread_id=thread_id,
             messages=messages
         )
+
+    async def delete(self, user_id: int, thread_id: str):
+        # 修改数据库操作，别忘记开启事务
+        async with self.session.begin():
+            chat_thread = await self.repository.required_owner(user_id, thread_id)
+            if not chat_thread:
+                raise ChatThreadNotFound()
+
+            await self.repository.delete(chat_thread)
