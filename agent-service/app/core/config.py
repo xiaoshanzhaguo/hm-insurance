@@ -33,18 +33,27 @@ class DatabaseSettings(EnvSettings):
     max_overflow: int = Field(alias="DB_MAX_OVERFLOW", default=10)
     pool_recycle: int = Field(alias="DB_POOL_RECYCLE", default=1800)
 
-    @computed_field # 装饰器。这个属性通过computed_field计算得来
-    @property # 表面它不是一个普通函数，而是代表一个属性
-    def url(self) -> str:
-        # 自动拼接URL路径 postgresql+asyncpg://insurance:insurance123@localhost:5432/insurance
+    def build_url(self, schema: str) -> str:
+        # 自动拼接URL路径
         return PostgresDsn.build(
-            # asyncpg 为postgresql的底层驱动
-            scheme="postgresql+asyncpg",
+            scheme=schema,
             host=self.host,
             port=self.port,
             username=self.user,
             password=self.password
         ).encoded_string()
+
+    @computed_field # 装饰器。这个属性通过computed_field计算得来
+    @property # 表面它不是一个普通函数，而是代表一个属性
+    def url(self) -> str:
+        # 自动拼接URL路径 postgresql+asyncpg://insurance:insurance123@localhost:5432/insurance
+        return self.build_url("postgresql+asyncpg")
+
+    @computed_field
+    @property
+    def checkpoint_url(self) -> str:
+        # 自动拼接URL路径
+        return self.build_url("postgresql")
 
 class LLMSettings(EnvSettings):
     """模型相关配置"""
@@ -57,7 +66,8 @@ class LoggingSettings(EnvSettings):
 
 class Settings(BaseSettings):
     app: AppSettings = Field(default_factory=AppSettings)
-    db: DatabaseSettings = Field(default_factory=DatabaseSettings)
+    # DatabaseSettings 是用于生成 db 字段默认值的工厂函数（这里传入的是一个类）。
+    db: DatabaseSettings = Field(default_factory=DatabaseSettings) # 未传入 db 时，自动调用 DatabaseSettings() 创建默认实例
     llm: LLMSettings = Field(default_factory=LLMSettings)
     logging: LoggingSettings = Field(default_factory=LoggingSettings)
 
