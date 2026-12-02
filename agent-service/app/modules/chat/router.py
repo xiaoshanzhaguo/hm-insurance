@@ -20,6 +20,5 @@ async def chat(
     service: ChatService = Depends(get_chat_service)
 ):
     # Generator，用yield不断生成内容，形成动态列表
-    for i in range(10):
-        yield ServerSentEvent(data=f"data_{i}", event="message")
-    yield ServerSentEvent(data="END", event="done")
+    async for sse in service.chat_stream(user_id, request):
+        yield sse
