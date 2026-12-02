@@ -19,21 +19,27 @@ logger = get_logger(__name__)
 # 初始化生命周期钩子
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    logger.info("项目启动中，正在初始化...")
     # 导入数据库管理函数
     from app.infra.database import check_database, close_database
     from app.infra.checkpointer import init_checkpointer, close_checkpointer
-    logger.info("项目启动中，正在初始化...")
+    from app.agents.insurance_advisor import init_insurance_agent
+
     try:
-        # 1.检查数据库连接
+        # 1.初始化数据库连接池
         await check_database()
-        await init_checkpointer()
+        # 2.初始化Checkpointer
+        checkpointer = await init_checkpointer()
+        # 3.初始化Agent
+        agent = await init_insurance_agent(checkpointer)
 
         # 初始化完成后，将控制权交给 FastAPI，让应用开始提供服务；等应用准备关闭时，再从 yield 后面继续执行。
         yield
     finally:
         logger.info("应用关闭中...")
-        # 2.关闭数据库连接池
+        # 4.关闭数据库连接池
         await close_database()
+        # 5.关闭Checkpointer连接池
         await close_checkpointer()
 
 
