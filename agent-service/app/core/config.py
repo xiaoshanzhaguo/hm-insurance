@@ -64,12 +64,17 @@ class LoggingSettings(EnvSettings):
     """日志相关配置"""
     level: str = Field(alias="LOGGING_LEVEL", default="INFO") # 可选值：DEBUG、INFO、WARNING、ERROR、CRITICAL
 
+class RAGSettings(EnvSettings):
+    """RAG相关配置"""
+    mineru_token: str = Field(alias="MINERU_TOKEN")
+
 class Settings(BaseSettings):
     app: AppSettings = Field(default_factory=AppSettings)
     # DatabaseSettings 是用于生成 db 字段默认值的工厂函数（这里传入的是一个类）。
     db: DatabaseSettings = Field(default_factory=DatabaseSettings) # 未传入 db 时，自动调用 DatabaseSettings() 创建默认实例
     llm: LLMSettings = Field(default_factory=LLMSettings)
     logging: LoggingSettings = Field(default_factory=LoggingSettings)
+    rag: RAGSettings = Field(default_factory=RAGSettings)
 
 # 项目启动直接初始化
 settings = Settings()
