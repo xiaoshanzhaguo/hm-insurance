@@ -59,6 +59,8 @@ class LLMSettings(EnvSettings):
     """模型相关配置"""
     api_key: str = Field(alias="DEEPSEEK_API_KEY")
     chat_model: str = Field(alias="CHAT_MODEL", default="deepseek-v4-flash")
+    dashscope_api_key: str = Field(alias="DASHSCOPE_API_KEY")
+    dashscope_base_url: str = Field(alias="DASHSCOPE_BASE_URL")
 
 class LoggingSettings(EnvSettings):
     """日志相关配置"""
@@ -67,6 +69,13 @@ class LoggingSettings(EnvSettings):
 class RAGSettings(EnvSettings):
     """RAG相关配置"""
     mineru_token: str = Field(alias="MINERU_TOKEN")
+    milvus_host: str = Field(alias="MILVUS_HOST", default="127.0.0.1")
+    milvus_port: int = Field(alias="MILVUS_PORT", default=19530)
+
+    @computed_field
+    @property
+    def milvus_url(self) -> str:
+        return f"http://{self.milvus_host}:{self.milvus_port}"
 
 class Settings(BaseSettings):
     app: AppSettings = Field(default_factory=AppSettings)
