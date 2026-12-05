@@ -1,5 +1,6 @@
 from pathlib import Path
 from uuid import uuid4
+from dotenv import load_dotenv
 
 from langchain.chat_models import init_chat_model
 from langchain_core.documents import Document
@@ -18,6 +19,7 @@ from app.rag.repository import ParentChunkRepository
 from app.core.logging import get_logger
 logger = get_logger(__name__)
 
+load_dotenv(override=True)
 
 MARKDOWN_OPTIMIZATION_PROMPT = """
 下面这份 Markdown 文档是从保险条款 PDF 解析得来，由于 PDF 中的各个小节是以表格形式存在，所以解析时出现错乱。你分析内容，帮我转为格式正确的 Markdown，特别是标题编号要正确。
