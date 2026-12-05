@@ -29,7 +29,7 @@ class ParentChunkRetriever:
             query,
             k=k,         # 返回得分最高的K条
             fetch_k=10,  # 初筛时返回的文档数量
-            expr=f"product_id = {product_id}",
+            expr=f"product_id == {product_id}",
             reranker=create_cross_encoder_ranker(query)
         )
 
@@ -51,7 +51,7 @@ class ParentChunkRetriever:
         # 4.把parents按照检索回来的顺序排序
         # 4.1 把parents变成一个字典，key是parent.id，值是parent
         parent_id_dict = {
-            parent.id: parent
+            str(parent.id): parent
             for parent in parents
         }
         # 4.2 遍历parent.ids，逐一找到parent，放到表中
