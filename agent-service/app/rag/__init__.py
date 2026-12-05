@@ -31,4 +31,4 @@ def close_rag():
     vector_store.client.close()
 
 # 定义模块的公开接口，控制通过 import * 导入的成员
-__all__ = ['pipeline', 'retriever', 'close_rag']
+__all__ = ['rag_pipeline', 'retriever', 'close_rag']
