@@ -47,6 +47,7 @@ class ChitChatWorkflow:
             logger.info("闲聊次数超过最大值，直接返回固定结果。")
             return {"messages": [AIMessage("我主要协助处理保险产品、投保和理赔咨询，请告诉我想办理或了解的事项。")]}
 
+        logger.info(f"当前闲聊次数: {count}")
         # 没超过闲聊最大轮次，可以正常对话
         response = self.model.invoke([SystemMessage(SYSTEM_MESSAGE)] + state['messages'])
 
