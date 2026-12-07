@@ -1,8 +1,9 @@
-from langchain_core.messages import AIMessage
+from langchain_core.messages import AIMessage, BaseMessage
 from langgraph.constants import START, END
 from langgraph.graph import StateGraph
 from langgraph.types import Command
 from .schemas import InsuranceAgentState, Intent
+from .intent_router import router
 
 # 1.定义节点
 
@@ -10,17 +11,38 @@ from .schemas import InsuranceAgentState, Intent
 def route_node(state: InsuranceAgentState) -> Command[Intent]:
     # 获取上一轮的路由结果
     previous_workflow = state.get("active_workflow", "")
+    # 获取用户本轮的提问问题
+    messages = state.get("messages")
+    # 准备上下文
+    previous_ai_message = find_previous_ai_message(messages)
+    context = f"上一轮工作流: {previous_workflow}\n 上一轮AI回复的消息: {previous_ai_message}"
 
-    # 计算生成本轮路由结果，模拟一个假的
-    active_workflow = "chitchat"
+    # 调用路由工具，完成意图识别
+    result = router.route(messages[-1], context)
 
     return Command(
         update={
-            "active_workflow": active_workflow,
+            "active_workflow": result.intent,
             "previous_workflow": previous_workflow
         },
-        goto=active_workflow
+        goto=result.intent
     )
+
+def find_previous_ai_message(messages: list[BaseMessage]) -> str:
+    """查找本轮用户消息之前最近一条可展示的AI回复"""
+
+    for message in reversed(messages[:-1]):
+        # 跳过非AIMessage
+        if not isinstance(message, AIMessage):
+            continue
+        # 跳过工具消息
+        if message.tool_calls:
+            continue
+        # 如果是正常AIMessage，直接返回
+        if message.text:
+            return message.text
+    # 如果是空消息
+    return ""
 
 # 1.2 保险方案推荐和咨询节点
 def recommendation_node(state: InsuranceAgentState):
@@ -28,7 +50,7 @@ def recommendation_node(state: InsuranceAgentState):
 
 # 1.3 理赔咨询节点
 def claim_node(state: InsuranceAgentState):
-    return {"messages": [AIMessage("理赔服务尚未开通，请耐心等待~")]}
+    return {"messages": [AIMessage("理赔咨询功能尚未完成~")]}
 
 # 1.4 闲聊节点
 def chitchat_node(state: InsuranceAgentState):
