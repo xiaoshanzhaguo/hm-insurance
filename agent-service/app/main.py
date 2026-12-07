@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 from app.core.config import settings
 from app.core.exceptions import ApplicationError
 from app.core.logging import configure_logging, get_logger
-from app.modules.chat_threads.exceptions import ChatThreadNotFound
+from app.agents.orchestrator import init_insurance_agent
 
 # 日志配置
 configure_logging(settings.logging.level)
@@ -23,7 +23,6 @@ async def lifespan(app: FastAPI):
     # 导入数据库管理函数
     from app.infra.database import check_database, close_database
     from app.infra.checkpointer import init_checkpointer, close_checkpointer
-    from app.agents.insurance_advisor import init_insurance_agent
     from app.rag import close_rag # 导入模块就会初始化
 
     try:

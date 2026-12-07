@@ -9,7 +9,7 @@ from .schemas import InsuranceAgentState, Intent
 # 1.1 意图识别节点
 def route_node(state: InsuranceAgentState) -> Command[Intent]:
     # 获取上一轮的路由结果
-    previous_workflow = state["active_workflow"]
+    previous_workflow = state.get("active_workflow", "")
 
     # 计算生成本轮路由结果，模拟一个假的
     active_workflow = "chitchat"
@@ -43,7 +43,7 @@ def fallback_node(state: InsuranceAgentState):
     return {"messages": [AIMessage("无法识别您的意图，请再说一遍~~")]}
 
 # 2.创建Graph，用Edge连接Node
-def init_insurance_agent(checkpointer):
+async def init_insurance_agent(checkpointer):
     # 建造器
     builder = StateGraph(InsuranceAgentState)
 
