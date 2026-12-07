@@ -5,6 +5,7 @@ from langgraph.types import Command
 from .schemas import InsuranceAgentState, Intent
 from .intent_router import router
 from .chitchat import init_chitchat_agent
+from .insurance_advisor import init_insurance_advisor
 
 # 1.定义节点
 
@@ -57,8 +58,8 @@ def find_previous_ai_message(messages: list[BaseMessage]) -> str:
     return ""
 
 # 1.2 保险方案推荐和咨询节点
-def recommendation_node(state: InsuranceAgentState):
-    return {"messages": [AIMessage("保险方案推荐功能尚未完成~")]}
+# def recommendation_node(state: InsuranceAgentState):
+#     return {"messages": [AIMessage("保险方案推荐功能尚未完成~")]}
 
 # 1.3 理赔咨询节点
 def claim_node(state: InsuranceAgentState):
@@ -83,7 +84,7 @@ async def init_insurance_agent(checkpointer):
 
     # 添加节点
     builder.add_node("route", route_node)
-    builder.add_node("recommendation_plan", recommendation_node)
+    builder.add_node("recommendation_plan", await init_insurance_advisor())
     builder.add_node("claim", claim_node)
     builder.add_node("chitchat", init_chitchat_agent())
     builder.add_node("human_handoff", human_handoff_node)

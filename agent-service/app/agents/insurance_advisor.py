@@ -17,7 +17,7 @@ SYSTEM_PROMPT = """
 """
 
 # agent在整个系统中，只初始化一次
-async def init_insurance_agent(checkpointer: AsyncPostgresSaver) -> CompiledStateGraph:
+async def init_insurance_advisor() -> CompiledStateGraph:
     # 1.初始化模型
     model = init_chat_model(
         model=settings.llm.chat_model,
@@ -30,7 +30,7 @@ async def init_insurance_agent(checkpointer: AsyncPostgresSaver) -> CompiledStat
     agent = create_agent(
         model=model,
         tools=[query_candidate_product, retrieve_insurance_clause],
-        checkpointer=checkpointer,
+        checkpointer=True,  # 共享父Agent的checkpointer
         system_prompt=SYSTEM_PROMPT,
     )
 
