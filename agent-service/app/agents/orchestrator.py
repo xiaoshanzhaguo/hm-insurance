@@ -4,6 +4,7 @@ from langgraph.graph import StateGraph
 from langgraph.types import Command
 from .schemas import InsuranceAgentState, Intent
 from .intent_router import router
+from .chitchat import init_chitchat_agent
 
 # 1.定义节点
 
@@ -84,7 +85,7 @@ async def init_insurance_agent(checkpointer):
     builder.add_node("route", route_node)
     builder.add_node("recommendation_plan", recommendation_node)
     builder.add_node("claim", claim_node)
-    builder.add_node("chitchat", chitchat_node)
+    builder.add_node("chitchat", init_chitchat_agent())
     builder.add_node("human_handoff", human_handoff_node)
     builder.add_node("fallback", fallback_node)
 
